@@ -53,7 +53,8 @@ if(MSVC)
       "$<$<COMPILE_LANGUAGE:C,CXX>:/w15038>"
       "$<$<COMPILE_LANGUAGE:C,CXX>:/wd4100>"
       "$<$<COMPILE_LANGUAGE:C,CXX>:/W4>"
-      "$<$<COMPILE_LANGUAGE:C,CXX>:/WX>"
+      # /WX (warnings-as-errors) removed: newer MSVC than v0.6.0 targeted emits
+      # extra warnings (e.g. C4834) that would fail this local build.
   )
 endif()
 

@@ -19,7 +19,7 @@ std::unique_ptr<OrtValue> StaticBuffer::CreateTensorOnStaticBuffer(std::span<con
     return OrtValue::CreateTensor(info_, buffer_, new_bytes, shape, type);
   }
   if (new_bytes > bytes_) {
-    std::runtime_error("StaticBuffer: new_bytes > bytes_");
+    throw std::runtime_error("StaticBuffer: new_bytes > bytes_");
   }
   return OrtValue::CreateTensor(info_, buffer_, new_bytes, shape, type);
 }
