@@ -541,8 +541,11 @@ DeviceInterface* SetProviderSessionOptions(OrtSessionOptions& session_options,
         for (const auto& [name, value] : provider_options.options) {
           if (name == "luid") {
             if (auto separator_position = value.find(":"); separator_position != std::string::npos) {
+              // LUID.LowPart is an unsigned DWORD; parse with stoul so values
+              // >= 2^31 (common on newer AMD APUs) don't overflow signed stol
+              // and throw std::out_of_range. HighPart is a signed LONG.
               device_luid.HighPart = std::stol(value.substr(0, separator_position));
-              device_luid.LowPart = std::stol(value.substr(separator_position + 1));
+              device_luid.LowPart = static_cast<DWORD>(std::stoul(value.substr(separator_position + 1)));
               p_device_luid = &device_luid;
             }
           } else if (name == "device_index") {

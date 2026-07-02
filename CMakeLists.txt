@@ -77,10 +77,8 @@ if(MSVC)
     "$<$<COMPILE_LANGUAGE:C>:/W4>"
     "$<$<COMPILE_LANGUAGE:CXX>:/W4>"
 
-    # Treat all warnings as errors (fail build on any warning)
-    # Combine carefully with /W4 — suppress any known false positives
-    "$<$<COMPILE_LANGUAGE:C>:/WX>"
-    "$<$<COMPILE_LANGUAGE:CXX>:/WX>"
+    # /WX (warnings-as-errors) removed: newer MSVC than v0.10.0 targeted may emit
+    # extra warnings that would fail this local build.
   )
 endif()
 
